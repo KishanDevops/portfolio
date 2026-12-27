@@ -28,6 +28,56 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+.profile-image-glow,
+.profile-image-pulse {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-image-glow {
+  inset: -1.4rem;
+  background: radial-gradient(
+    circle,
+    rgb(59 130 246 / 34%) 0%,
+    rgb(99 102 241 / 19%) 43%,
+    transparent 72%
+  );
+  filter: blur(15px);
+  animation: profile-glow-breathe 4.8s ease-in-out infinite;
+}
+
+.profile-image-pulse {
+  inset: -0.35rem;
+  border: 1px solid rgb(96 165 250 / 34%);
+  animation: profile-image-pulse 4.8s ease-out infinite;
+}
+
+@keyframes profile-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes profile-image-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.035);
+  }
+}
+
 html[data-season] section h1.text-indigo-500 {
   color: var(--season-accent);
 }
@@ -516,6 +566,8 @@ html[data-chat-open="true"] .season-penguin {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .profile-image-glow,
+  .profile-image-pulse,
   .season-particle,
   .season-sun,
   .season-sun-rays,

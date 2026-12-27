@@ -44,14 +44,16 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="flex justify-center md:justify-end animate-scaleIn animate-delay-200">
+        <div className="relative isolate flex justify-center md:justify-end animate-scaleIn animate-delay-200">
+          <span className="profile-image-glow" aria-hidden="true" />
+          <span className="profile-image-pulse" aria-hidden="true" />
           <Image
             src="/profile1.jpeg"
             alt="Kishan Lokhil, DevOps Engineer"
             width={280}
             height={280}
             priority
-            className="rounded-full border-4 border-gray-300 dark:border-gray-700 shadow-xl hover:scale-105 transition-transform duration-300"
+            className="relative z-10 rounded-full border-4 border-gray-300 dark:border-gray-700 shadow-xl hover:scale-105 transition-transform duration-300"
           />
         </div>
       </div>
