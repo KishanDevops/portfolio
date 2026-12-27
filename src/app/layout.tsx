@@ -2,6 +2,7 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
+import SeasonProvider from "@/components/seasonal/SeasonProvider";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -63,7 +64,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-white dark:bg-black">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <SeasonProvider>{children}</SeasonProvider>
         </ThemeProvider>
       </body>
     </html>

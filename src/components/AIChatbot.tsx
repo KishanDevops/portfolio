@@ -64,6 +64,13 @@ export default function AIChatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    document.documentElement.dataset.chatOpen = String(open);
+    return () => {
+      delete document.documentElement.dataset.chatOpen;
+    };
+  }, [open]);
+
+  useEffect(() => {
     const existingSessionId = window.localStorage.getItem(STORAGE_KEY);
     const nextSessionId = existingSessionId || createSessionId();
 
