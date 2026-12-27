@@ -3,6 +3,7 @@ import { ThemeProvider } from "next-themes";
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import SeasonProvider from "@/components/seasonal/SeasonProvider";
+import { SITE_URL } from "@/lib/site";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -12,43 +13,34 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Contact Me | Kishan Lokhil – DevOps Engineer",
-  metadataBase: new URL("https://kishanlokhil.vercel.app/"),
-  description:
-    "Contact Kishan Lokhil, DevOps Engineer from India, for cloud infrastructure, CI/CD automation, and DevOps consulting projects.",
-  icons: {
-    icon: [
-      { url: "/favicon2.ico", sizes: "any" },
-      { url: "/favicon2.ico", type: "image/x-icon" },
-    ],
-    shortcut: "/favicon2.ico",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Kishan Lokhil | DevOps Engineer, SRE & Platform Engineering",
+    template: "%s | Kishan Lokhil",
   },
-  keywords: [
-    "Kishan Lokhil",
-    "DevOps Engineer",
-    "AWS DevOps Engineer",
-    "Cloud Engineer",
-    "CI/CD Automation",
-    "Docker Kubernetes Engineer",
-    "Freelance DevOps Engineer India",
-    "Contact DevOps Engineer",
-  ],
+  description:
+    "Kishan Lokhil is a DevOps Engineer in India focused on reliable cloud infrastructure, SRE practices, platform engineering, DevSecOps, Kubernetes, and CI/CD automation.",
+  icons: {
+    icon: "/favicon.ico",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Contact Me | Kishan Lokhil – DevOps Engineer",
     description:
-      "Get in touch for DevOps, cloud infrastructure, CI/CD pipelines, and automation projects.",
-    url: "https://kishanlokhil.vercel.app/",
-    siteName: "Kishan Lokhil DevOps Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Kishan Lokhil DevOps Portfolio",
-      },
-    ],
+      "Portfolio of Kishan Lokhil, a DevOps Engineer in India focused on SRE, platform engineering, DevSecOps, and cloud automation.",
+    siteName: "Kishan Lokhil",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

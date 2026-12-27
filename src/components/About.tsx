@@ -20,6 +20,13 @@ const About = () => {
           </p>
           <br />
           <p className="text-gray-700 dark:text-gray-300 text-lg font-medium">
+            My work also draws on site reliability engineering (SRE), platform
+            engineering, and DevSecOps practices: improving service reliability,
+            automating infrastructure, and including security throughout the
+            delivery process.
+          </p>
+          <br />
+          <p className="text-gray-700 dark:text-gray-300 text-lg font-medium">
             When I&apos;m not optimizing systems, you can find me learning new
             DevOps technologies, contributing to open-source projects, or
             enjoying outdoor activities.

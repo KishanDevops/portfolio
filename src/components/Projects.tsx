@@ -34,9 +34,9 @@ export default function Projects() {
 
   return (
     <div className="max-w-7xl mx-auto px-6">
-      <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-3 animate-slideUp">
+      <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-3 animate-slideUp">
         Projects
-      </h2>
+      </h1>
       <p className="text-lg text-gray-600 dark:text-gray-400 mb-10 animate-slideUp animate-delay-100">
         Featured Projects
       </p>

@@ -9,11 +9,11 @@ export default function Hero() {
     <section className="md:h-[calc(100vh-8.1rem)] flex items-center bg-white dark:bg-black text-gray-900 dark:text-white transition-colors">
       <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center pt-2">
         <div className="text-center md:text-left">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight animate-slideInLeft">
+          <p className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight animate-slideInLeft">
             Hi, I&apos;m
-          </h1>
+          </p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight text-indigo-500 animate-slideInLeft animate-delay-100">
+          <h1 className="mt-1 text-4xl sm:text-5xl md:text-7xl font-bold leading-tight text-indigo-500 animate-slideInLeft animate-delay-100">
             Kishan Lokhil
           </h1>
 
@@ -22,7 +22,14 @@ export default function Hero() {
           </p>
 
           <p className="mt-2 text-gray-600 dark:text-gray-300 font-bold animate-slideUp animate-delay-300">
-            DevOps Engineer • MERN Stack • Open Source Contributor
+            DevOps Engineer focused on SRE, Platform Engineering &amp; DevSecOps
+          </p>
+
+          <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-300 animate-slideUp animate-delay-300">
+            I build and automate cloud infrastructure, CI/CD pipelines, and
+            container platforms with Kubernetes, Docker, and infrastructure as
+            code. My work includes improving service reliability and bringing
+            security into software delivery.
           </p>
 
           <div className="mt-8 flex justify-center md:justify-start animate-fadeIn animate-delay-400">
@@ -39,8 +46,8 @@ export default function Hero() {
 
         <div className="flex justify-center md:justify-end animate-scaleIn animate-delay-200">
           <Image
-            src="/profile1.jpg"
-            alt="Profile"
+            src="/profile1.jpeg"
+            alt="Kishan Lokhil, DevOps Engineer"
             width={280}
             height={280}
             priority
