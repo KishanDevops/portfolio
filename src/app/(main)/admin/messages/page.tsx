@@ -18,14 +18,21 @@ export default async function AdminMessagesPage() {
     .sort({ createdAt: -1 })
     .lean();
 
-  const messages: Message[] = messagesFromDb.map((msg) => ({
-    _id: msg._id.toString(),
-    name: msg.name,
-    email: msg.email,
-    subject: msg.subject,
-    message: msg.message,
-    createdAt: msg.createdAt.toISOString(),
-  }));
+  const messages: Message[] = messagesFromDb.map((msg) => {
+    const createdAt =
+      msg.createdAt instanceof Date && Number.isFinite(msg.createdAt.getTime())
+        ? msg.createdAt
+        : msg._id.getTimestamp();
+
+    return {
+      _id: msg._id.toString(),
+      name: msg.name,
+      email: msg.email,
+      subject: msg.subject,
+      message: msg.message,
+      createdAt: createdAt.toISOString(),
+    };
+  });
 
   return (
     <section className="px-6 py-12">
