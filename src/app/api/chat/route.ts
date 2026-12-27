@@ -7,13 +7,14 @@ import { skillGroups } from "@/data/skills";
 import { getPortfolioContext } from "@/lib/portfolio-context";
 import dbConnect from "@/lib/mongodb";
 import ChatConversation from "@/models/ChatConversation";
+import { z } from "zod";
 
-type ChatRequestBody = {
-  message?: string;
-  sessionId?: string;
-  visitorName?: string;
-  visitorEmail?: string;
-};
+const ChatRequestSchema = z.object({
+  message: z.string().trim().min(1).max(2000),
+  sessionId: z.string().trim().min(8).max(64).regex(/^[a-z\d-]+$/i),
+  visitorName: z.string().trim().max(100).optional(),
+  visitorEmail: z.string().trim().max(254).optional(),
+});
 
 const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-2.0-flash";
 const GEMINI_COOLDOWN_MS = 10 * 60 * 1000;
@@ -169,10 +170,6 @@ async function persistConversation(
   );
 }
 
-function sanitizeConversationId(sessionId?: string) {
-  return sessionId?.trim() || "anonymous";
-}
-
 async function getAssistantReply(message: string) {
   const apiKey = process.env.GEMINI_API_KEY;
 
@@ -207,18 +204,25 @@ async function getAssistantReply(message: string) {
 
 export async function GET(request: NextRequest) {
   try {
-    const sessionId = sanitizeConversationId(
-      request.nextUrl.searchParams.get("sessionId") ?? undefined,
-    );
+    const sessionId = request.nextUrl.searchParams.get("sessionId")?.trim();
+    if (!sessionId || !/^[a-z\d-]{8,64}$/i.test(sessionId)) {
+      return NextResponse.json(
+        { success: false, message: "A valid session ID is required." },
+        { status: 400 },
+      );
+    }
 
     await dbConnect();
     const conversation = await ChatConversation.findOne({ sessionId }).lean();
 
-    return NextResponse.json({
-      success: true,
-      sessionId,
-      messages: conversation?.messages ?? [],
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        sessionId,
+        messages: conversation?.messages ?? [],
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
     console.error("Chat history error:", error);
     return NextResponse.json(
@@ -233,24 +237,29 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as ChatRequestBody;
-    const message = body.message?.trim();
-    const sessionId = sanitizeConversationId(body.sessionId);
-    const visitorName = body.visitorName?.trim();
-    const visitorEmail = body.visitorEmail?.trim();
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > 12_000) {
+      return NextResponse.json(
+        { success: false, message: "Chat request is too large." },
+        { status: 413 },
+      );
+    }
+
+    const parsedBody = ChatRequestSchema.safeParse(await request.json());
+    if (!parsedBody.success) {
+      return NextResponse.json(
+        { success: false, message: "Invalid chat request." },
+        { status: 400 },
+      );
+    }
+
+    const { message, sessionId, visitorName, visitorEmail } = parsedBody.data;
 
     // Extract visitor IP
     const visitorIP =
       request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       request.headers.get("x-real-ip") ||
       "unknown";
-
-    if (!message) {
-      return NextResponse.json(
-        { success: false, message: "Message is required" },
-        { status: 400 },
-      );
-    }
 
     const assistantReply = await getAssistantReply(message);
     await persistConversation(

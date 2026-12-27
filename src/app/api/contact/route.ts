@@ -23,13 +23,20 @@ function buildWhatsAppUrl(data: ContactInput) {
 
 export async function POST(request: NextRequest) {
   try {
-    await dbConnect();
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > 8_192) {
+      return NextResponse.json(
+        { success: false, message: "Contact request is too large." },
+        { status: 413 },
+      );
+    }
 
     const body = await request.json();
 
     const validatedData: ContactInput = ContactSchema.parse(body);
 
-    const result = await Contact.create(validatedData);
+    await dbConnect();
+    await Contact.create(validatedData);
     await Promise.allSettled([
       sendAutoReply(validatedData.email, validatedData.name),
       sendAdminNotification(validatedData),
@@ -41,7 +48,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Contact saved",
-      result,
       notificationSent,
       notificationError,
       whatsappUrl: buildWhatsAppUrl(validatedData),
